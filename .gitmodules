@@ -1,0 +1,3 @@
+[submodule "src/database"]
+	path = src/database
+	url = https://git.accuhit.com.tw/dmp/dmp_database_typeorm.git

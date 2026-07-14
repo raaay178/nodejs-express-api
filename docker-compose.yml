@@ -1,0 +1,45 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      DB_HOST: mysql
+      DB_TIMEZONE: '+08:00'
+      REDIS_HOST: redis://redis:6379
+      APP_URL: http://localhost:3000
+      SESSION_SECRET: change_this_secret
+      SESSION_DOMAIN: localhost
+      MAILER_HOST: smtp.example.com
+      MAILER_USERNAME: user@example.com
+      MAILER_PASSWORD: password
+      MAILER_FROM: no-reply@example.com
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - '3307:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dmp_migration
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6380:6379'
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
