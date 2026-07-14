@@ -8,8 +8,23 @@ import router from './routes/router'
 import * as serverConfig from './server.config.json' // 系統設定檔
 import { redisClient } from '@utils/redis'
 dotenv.config()
+import swaggerUi from 'swagger-ui-express'
+import path from 'path'
 
 const app = express()
+
+app.use('/static', express.static(path.join(__dirname, 'public')))
+const swaggerOptions = {
+  explorer: true,
+  swaggerOptions: {
+    urls: [
+      { url: `${process.env.LOCAL_URL}/static/swagger_output.json`, name: '後台api' },
+      { url: `${process.env.LOCAL_URL}/static/swagger_output_webhook.json`, name: 'webhookapi' },
+    ]
+  }
+}
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(undefined, swaggerOptions))
+
 const whitelist = [process.env.APP_URL]
 const options: cors.CorsOptions = {
   allowedHeaders: serverConfig.HEADER_KEY,
